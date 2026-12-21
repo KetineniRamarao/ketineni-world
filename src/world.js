@@ -89,7 +89,7 @@ function boxColliders(out, cx, cz, w, d) {
 }
 
 /* ---------------------------------- scooter --------------------------------- */
-export function buildScooter({ color = '#ff5a36', boxColor = '#ff7a3d', shirt = '#2b2d42', helmet = '#ff7a3d', rider = true } = {}) {
+export function buildScooter({ color = '#ff5a36', boxColor = '#ff7a3d', shirt = '#2b2d42', helmet = '#ff7a3d', rider = true, label = 'K' } = {}) {
   const root = new THREE.Group();
   const lean = new THREE.Group();
   root.add(lean);
@@ -115,7 +115,8 @@ export function buildScooter({ color = '#ff5a36', boxColor = '#ff7a3d', shirt = 
     wheels.push(w);
   }
   const crate = box(1.0, 0.9, 0.9, mat(boxColor), 0, 1.7, -0.9, lean);
-  const tex = textTexture('K', { w: 256, h: 256, fg: '#fff', size: 180 });
+  const tex = label && textTexture(label, { w: 256, h: 256, fg: '#fff', size: 180 });
+  if (label) {
   const lbl = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
   lbl.position.set(0, 0, -0.46);
   lbl.rotation.y = Math.PI;
@@ -128,6 +129,7 @@ export function buildScooter({ color = '#ff5a36', boxColor = '#ff7a3d', shirt = 
   lbl3.position.set(-0.51, 0, 0);
   lbl3.rotation.y = -Math.PI / 2;
   crate.add(lbl3);
+  }
   if (rider) {
     const shirtM = mat(shirt);
     const torso = add(new THREE.CapsuleGeometry(0.32, 0.55, 4, 10), shirtM, 0, 1.85, -0.15, lean);

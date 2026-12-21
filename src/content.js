@@ -16,7 +16,7 @@ const linkRow = () =>
     .map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`)
     .join('')}</div>`;
 
-const BOOKS = [
+export const BOOKS = [
   'Sugar', 'Crude Oil', 'Copper', 'The Shipping Container', 'The Motor Car', 'Penicillin', 'The Transistor',
   'The Banknote', 'The Submarine Cable', 'The Hydroelectric Dam', 'The Skyscraper', 'Synthetic Nitrogen Fertilizer',
   'Portland Cement', 'Paper', 'The Jet Engine', 'The Ball Bearing', 'The Railway Locomotive', 'The Television',
@@ -50,7 +50,7 @@ export const ZONES = [
         <li><b>Value for life, not just value for money</b> for the people who get the work done.</li>
       </ul>
       <h4>Explore</h4>
-      <p>Each building on this island is a chapter. Ride the scooter, pull up to a glowing ring and press <kbd>E</kbd>. Pick up an order at the Cloud Kitchen if you want to try the job.</p>
+      <p>Each building on this island is a chapter. Ride the scooter, pull up to a glowing ring and press <kbd>E</kbd>. Every building has its own mini-game. Win all nine badges to complete the island.</p>
       ${linkRow()}
     `,
   },
@@ -73,7 +73,6 @@ export const ZONES = [
         <li>Meals, grocery, membership, ads and last-mile logistics should reinforce one another.</li>
         <li>Packaging discipline and ticket times decide whether food survives the journey.</li>
       </ul>
-      <div id="order-slot"></div>
     `,
   },
   {
