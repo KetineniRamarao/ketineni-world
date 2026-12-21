@@ -1,2 +1,2 @@
 import { defineConfig } from 'vite';
-export default defineConfig({ build: { target: 'es2022', chunkSizeWarningLimit: 1200 }, server: { host: true }, preview: { host: true } });
+export default defineConfig({ base: './', build: { target: 'es2022', chunkSizeWarningLimit: 1200 }, server: { host: true }, preview: { host: true } });

@@ -281,7 +281,7 @@ const builders = {
     box(10, 0.4, 7.5, mat('#e23744'), 0, 4.2, -5.5, g);
     sign('RIDER HUB', 7, 1.4, '#111', '#fff', g, 0, 5.2, -2.2);
     box(7.4, 1.8, 0.2, mat('#111'), 0, 5.2, -2.35, g);
-    box(6, 2, 0.15, glow('#9fe8ff', 0.3, 2.5), 0, 2.3, -2.95, g);
+    box(6, 2, 0.15, glow('#9fe8ff', 0.3, 1.1), 0, 2.3, -2.95, g);
     [['#e23744', '#e23744'], ['#fc8019', '#fc8019'], ['#151515', '#f2f2f2']].forEach(([c, b], i) => {
       const s = buildScooter({ color: c, boxColor: b, rider: false });
       s.position.set(-4 + i * 4, 0, 1.5);
