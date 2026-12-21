@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Ketineni's World — Ketineni Ramarao</title>
+    <meta name="description" content="Ketineni Ramarao — strategist, researcher and founder building a vertically integrated cloud kitchen. Explore the portfolio as a 3D world." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="intro">
+    <div id="app"></div>
+    <div id="labels"></div>
+
+    <div id="intro">
+      <div class="intro-card">
+        <div class="intro-kicker">An explorable portfolio</div>
+        <h1>KETINENI'S <span>WORLD</span></h1>
+        <p class="intro-headline" id="intro-headline"></p>
+        <div class="intro-actions">
+          <button id="btn-start" class="btn primary" disabled>Loading world…</button>
+          <button id="btn-resume-intro" class="btn ghost">Just read the résumé</button>
+        </div>
+        <div class="intro-controls">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows: ride</div>
+          <div><kbd>Shift</kbd> boost &nbsp; <kbd>Space</kbd> brake</div>
+          <div><kbd>E</kbd> enter a place &nbsp; <kbd>H</kbd> horn</div>
+          <div><kbd>N</kbd> day / night &nbsp; <kbd>T</kbd> travel menu</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="chip name-chip"><span class="dot"></span>Ketineni Ramarao</div>
+        <div class="chip stats-chip">
+          <div><small>Orders</small><b id="stat-orders">0</b></div>
+          <div><small>Earned</small><b id="stat-earned">₹0</b></div>
+          <div><small>Rating</small><b id="stat-rating">—</b></div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <canvas id="minimap" width="200" height="200"></canvas>
+        <div class="hud-buttons">
+          <button class="icon-btn" id="btn-travel" title="Travel (T)">Travel</button>
+          <button class="icon-btn" id="btn-night" title="Day / night (N)">Night</button>
+          <button class="icon-btn" id="btn-resume" title="Résumé view">Résumé</button>
+        </div>
+      </div>
+      <div id="delivery" class="hidden">
+        <div class="arrow-wrap"><div id="delivery-arrow">▲</div></div>
+        <div class="delivery-text">
+          <small>Deliver to <b id="delivery-name"></b></small>
+          <div><b id="delivery-time">0:45</b> · <span id="delivery-dist">0 m</span></div>
+        </div>
+      </div>
+      <div id="prompt" class="hidden"></div>
+      <div id="speed"><b id="speed-val">0</b><small>km/h</small></div>
+    </div>
+
+    <div id="travel" class="hidden">
+      <div class="travel-card">
+        <div class="travel-head"><h3>Travel</h3><button class="close" data-close="travel">×</button></div>
+        <div id="travel-list"></div>
+      </div>
+    </div>
+
+    <aside id="panel" class="hidden">
+      <button class="close" id="panel-close" title="Close (Esc)">×</button>
+      <div id="panel-body"></div>
+    </aside>
+
+    <div id="resume" class="hidden">
+      <div class="resume-inner">
+        <button class="close" data-close="resume">×</button>
+        <div id="resume-body"></div>
+      </div>
+    </div>
+
+    <div id="touch" class="hidden">
+      <div id="joy"><div id="joy-knob"></div></div>
+      <div class="touch-btns">
+        <button id="t-boost">BOOST</button>
+        <button id="t-act">E</button>
+      </div>
+    </div>
+
+    <div id="toasts"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
